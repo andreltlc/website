@@ -6,7 +6,7 @@ import { MdOutlineSupportAgent } from 'react-icons/md';
 
 export default function ServicesSection() {
   return (
-    <section className="services-section">
+    <section id="servicos" className="services-section">
       <h2>O que eu faço</h2>
       <div className="services-grid">
         {/* Serviço 1 */}

@@ -18,3 +18,9 @@
 .main-header a:hover{
     color: var(--verde-oliva-sutil);
 }
+html {
+    scroll-behavior: smooth;
+}
+section {
+    scroll-margin-top: 90px;
+}

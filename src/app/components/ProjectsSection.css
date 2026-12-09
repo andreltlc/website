@@ -55,3 +55,9 @@
   margin-right: 1rem;
 }
 
+.project-link-pending {
+  color: #999;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+

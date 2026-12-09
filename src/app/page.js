@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Hero from "./components/Hero.jsx";
+import Hero from "./components/hero.jsx";
 import ProjectsSection from './components/ProjectsSection.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import ServicesSection from './components/ServicesSection.jsx';
