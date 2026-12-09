@@ -5,11 +5,19 @@ export default function Hero({ hero }) {
   return (
     <section id="inicio" className="hero-section">
       <div className="hero-text">
+        {hero.name && <p className="hero-name">{hero.name}</p>}
         <h1>{hero.title}</h1>
         <p>{hero.description}</p>
-        <a href={hero.ctaHref || '#servicos'} className="hero-cta-button">
-          {hero.ctaLabel}
-        </a>
+        <div className="hero-buttons">
+          <a href={hero.ctaHref || '#servicos'} className="hero-cta-button">
+            {hero.ctaLabel}
+          </a>
+          {hero.secondaryCtaLabel && (
+            <a href={hero.secondaryCtaHref || '#contato'} className="hero-cta-button hero-cta-secondary">
+              {hero.secondaryCtaLabel}
+            </a>
+          )}
+        </div>
       </div>
       <div className="hero-image">
         <svg viewBox="0 0 560 420" role="img" aria-label="Ilustração de um editor de código" className="hero-illustration">

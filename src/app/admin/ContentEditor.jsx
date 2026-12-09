@@ -137,9 +137,13 @@ export default function ContentEditor({ initialContent }) {
     <div className="admin-content-editor">
       <section className="admin-section">
         <h2>Hero</h2>
+        <Field label="Nome (aparece em destaque acima do título)" value={content.hero.name || ''} onChange={(v) => updateHero('name', v)} />
         <Field label="Título" value={content.hero.title} onChange={(v) => updateHero('title', v)} textarea />
         <Field label="Descrição" value={content.hero.description} onChange={(v) => updateHero('description', v)} textarea />
-        <Field label="Texto do botão" value={content.hero.ctaLabel} onChange={(v) => updateHero('ctaLabel', v)} />
+        <Field label="Texto do botão principal" value={content.hero.ctaLabel} onChange={(v) => updateHero('ctaLabel', v)} />
+        <Field label="Link do botão principal" value={content.hero.ctaHref || ''} onChange={(v) => updateHero('ctaHref', v)} />
+        <Field label="Texto do botão secundário (ex.: Pedir orçamento)" value={content.hero.secondaryCtaLabel || ''} onChange={(v) => updateHero('secondaryCtaLabel', v)} />
+        <Field label="Link do botão secundário" value={content.hero.secondaryCtaHref || ''} onChange={(v) => updateHero('secondaryCtaHref', v)} />
       </section>
 
       <section className="admin-section">

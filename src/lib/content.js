@@ -11,7 +11,14 @@ export async function getSiteContent() {
     const snap = await db.collection(CONTENT_DOC_PATH[0]).doc(CONTENT_DOC_PATH[1]).get();
     if (!snap.exists) return defaultContent;
 
-    return { ...defaultContent, ...snap.data() };
+    const data = snap.data();
+    return {
+      ...defaultContent,
+      ...data,
+      hero: { ...defaultContent.hero, ...data.hero },
+      about: { ...defaultContent.about, ...data.about },
+      contact: { ...defaultContent.contact, ...data.contact },
+    };
   } catch (error) {
     console.error('Falha ao buscar conteúdo do Firestore, usando conteúdo padrão:', error);
     return defaultContent;

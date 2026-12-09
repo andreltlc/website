@@ -1,5 +1,6 @@
 // app/components/AboutSection.jsx
 import './AboutSection.css';
+import { FaUser } from 'react-icons/fa';
 
 export default function AboutSection({ about }) {
   return (
@@ -9,7 +10,9 @@ export default function AboutSection({ about }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={about.photoUrl} alt="Foto de perfil" className="about-image" />
         ) : (
-          <div className="about-image-placeholder"></div>
+          <div className="about-image-placeholder">
+            <FaUser className="about-image-placeholder-icon" />
+          </div>
         )}
       </div>
       <div className="about-text-container">

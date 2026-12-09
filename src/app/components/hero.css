@@ -14,6 +14,14 @@
   max-width: 600px;
 }
 
+.hero-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--verde-vivo);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.75rem;
+}
+
 .hero-text h1 {
   font-size: 3rem;
   font-weight: 800;
@@ -43,6 +51,24 @@
 .hero-cta-button:hover {
   transform: scale(1.05);
   box-shadow: 0 8px 20px rgba(1, 189, 87, 0.35);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-cta-secondary {
+  background-color: transparent;
+  color: var(--verde-vivo);
+  border: 2px solid var(--verde-vivo);
+  padding: calc(1rem - 2px) calc(2rem - 2px);
+}
+
+.hero-cta-secondary:hover {
+  background-color: var(--verde-vivo);
+  color: var(--preto-esverdeado);
 }
 
 .hero-image {
@@ -81,6 +107,10 @@
   .hero-image {
     order: -1;
     max-width: 320px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
   }
 }
 
