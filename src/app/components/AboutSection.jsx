@@ -5,9 +5,12 @@ export default function AboutSection({ about }) {
   return (
     <section id="sobre" className="about-section">
       <div className="about-image-container">
-        <div className="about-image-placeholder">
-          {/* Aqui entrará uma foto sua mais casual */}
-        </div>
+        {about.photoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={about.photoUrl} alt="Foto de perfil" className="about-image" />
+        ) : (
+          <div className="about-image-placeholder"></div>
+        )}
       </div>
       <div className="about-text-container">
         <h2>Sobre Mim</h2>

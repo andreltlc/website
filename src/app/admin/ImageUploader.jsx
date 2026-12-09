@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { storage, isFirebaseStorageConfigured } from '@/lib/firebaseClient';
 
-export default function ImageUploader({ value, onChange, label }) {
+export default function ImageUploader({ value, onChange, label, hint }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,6 +32,7 @@ export default function ImageUploader({ value, onChange, label }) {
     return (
       <label className="admin-field">
         <span>{label} (URL)</span>
+        {hint && <span className="admin-hint">{hint}</span>}
         <input value={value} onChange={(event) => onChange(event.target.value)} placeholder="https://..." />
       </label>
     );
@@ -40,6 +41,7 @@ export default function ImageUploader({ value, onChange, label }) {
   return (
     <div className="admin-field">
       <span>{label}</span>
+      {hint && <span className="admin-hint">{hint}</span>}
       {value && <img src={value} alt="" className="admin-image-preview" />}
       <input type="file" accept="image/*" onChange={handleFileChange} disabled={uploading} />
       {uploading && <span className="admin-status">Enviando...</span>}

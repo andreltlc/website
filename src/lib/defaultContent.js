@@ -9,6 +9,7 @@ export const defaultContent = {
     ctaHref: '#servicos',
   },
   about: {
+    photoUrl: '',
     paragraph1:
       'Olá! Sou um desenvolvedor recém-formado em Ciências da Computação, fascinado por transformar problemas complexos em soluções digitais elegantes e eficientes. Minha jornada na tecnologia é movida pela curiosidade e pelo desejo de aprender constantemente.',
     paragraph2:
