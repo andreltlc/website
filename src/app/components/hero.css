@@ -3,41 +3,56 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10rem;
-  padding: 10px 3rem; /* Espaçamento generoso para dar "respiro" */
-  min-height: 80vh; /* Garante que a seção ocupe uma boa parte da tela */
+  gap: 4rem;
+  padding: 3rem 3rem 6rem;
+  min-height: 80vh;
+  background-color: var(--verde-profundo);
 }
 
 .hero-text {
-  flex: 1; /* O texto ocupa o espaço disponível */
-  max-width: 600px; /* Limita a largura do texto para melhor leitura */
+  flex: 1;
+  max-width: 600px;
 }
 
 .hero-text h1 {
-  font-size: 3rem; /* Tamanho grande e impactante */
-  margin-bottom: 1rem;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  color: var(--branco);
 }
 
 .hero-text p {
   font-size: 1.1rem;
+  line-height: 1.6;
   margin-bottom: 2rem;
+  color: var(--menta-suave);
 }
 
 .hero-cta-button {
-  background-color: var(--azul-aco); /* Nossa cor de Ação! */
-  color: var(--branco-casca-de-ovo); /* Nossa cor de Fundo, para contraste */
+  display: inline-block;
+  background-color: var(--verde-vivo);
+  color: var(--preto-esverdeado);
   padding: 1rem 2rem;
   text-decoration: none;
-  font-weight: 500;
-  border-radius: 8px; /* Cantos arredondados */
-  transition: transform 0.2s ease-in-out; /* Efeito sutil */
+  font-weight: 700;
+  border-radius: 8px;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .hero-cta-button:hover {
   transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(1, 189, 87, 0.35);
 }
 
 .hero-image {
   flex: 1;
-  /* Vamos estilizar isso quando tiver a foto */
+  display: flex;
+  justify-content: center;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
 }

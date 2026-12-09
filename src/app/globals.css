@@ -1,12 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 :root {
-  --branco-casca-de-ovo: #F4F4F0;
-  --grafite-escuro: #343A40;
-  --verde-oliva-sutil: #6B7D6A;
-  --azul-aco: #4A6981;
+  --verde-profundo: #052F1D;   /* fundo principal */
+  --verde-vivo: #01BD57;       /* destaques e botões */
+  --verde-superficie: #0A4227; /* cards no fundo escuro */
+  --menta-suave: #D9F5E5;      /* fundos claros */
+  --branco: #FFFFFF;           /* texto no escuro */
+  --preto-esverdeado: #101613; /* texto no claro */
 }
 body {
-  background-color: var(--branco-casca-de-ovo); /* Nossa cor de fundo! */
-  color: var(--grafite-escuro); /* Nossa cor de texto padrão! */
-  font-family: 'Montserrat', sans-serif; /* Nossa fonte! */
+  background-color: var(--verde-profundo);
+  color: var(--branco);
+  font-family: 'Montserrat', sans-serif;
 }

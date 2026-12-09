@@ -3,7 +3,7 @@ import './AboutSection.css';
 
 export default function AboutSection() {
   return (
-    <section className="about-section">
+    <section id="sobre" className="about-section">
       <div className="about-image-container">
         <div className="about-image-placeholder">
           {/* Aqui entrará uma foto sua mais casual */}
@@ -15,7 +15,7 @@ export default function AboutSection() {
           Olá! Sou um desenvolvedor recém-formado em Ciências da Computação, fascinado por transformar problemas complexos em soluções digitais elegantes e eficientes. Minha jornada na tecnologia é movida pela curiosidade e pelo desejo de aprender constantemente.
         </p>
         <p>
-          Fora do código, gosto de [seu hobby 1], [seu hobby 2] e estou sempre em busca do próximo desafio, seja ele em um novo projeto de software ou [outra atividade que você goste].
+          Fora do código, sou apaixonado por velocidade: grande fã de carros e de Fórmula 1. Também curto música eletrônica (entre outros gêneros) para manter o foco durante o desenvolvimento. Essa mesma busca por performance e precisão é o que trago para o trabalho — gosto de otimizar processos e entregar soluções rápidas e eficientes.
         </p>
       </div>
     </section>
