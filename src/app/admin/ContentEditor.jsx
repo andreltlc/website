@@ -144,6 +144,12 @@ export default function ContentEditor({ initialContent }) {
 
       <section className="admin-section">
         <h2>Sobre Mim</h2>
+        <ImageUploader
+          label="Foto de perfil"
+          hint="Imagem quadrada (ex.: 500x500px ou maior) — ela é recortada em círculo, então mantenha o rosto centralizado."
+          value={content.about.photoUrl || ''}
+          onChange={(url) => updateAbout('photoUrl', url)}
+        />
         <Field label="Parágrafo 1" value={content.about.paragraph1} onChange={(v) => updateAbout('paragraph1', v)} textarea />
         <Field label="Parágrafo 2" value={content.about.paragraph2} onChange={(v) => updateAbout('paragraph2', v)} textarea />
       </section>
@@ -201,6 +207,7 @@ export default function ContentEditor({ initialContent }) {
             <Field label="Link do site" value={project.siteUrl} onChange={(v) => updateProject(index, 'siteUrl', v)} />
             <ImageUploader
               label="Imagem do projeto"
+              hint="Imagem na horizontal, recomendado 1200x630px (mínimo 800x400px) — ela é recortada para preencher um card de 200px de altura."
               value={project.imageUrl || ''}
               onChange={(url) => updateProject(index, 'imageUrl', url)}
             />

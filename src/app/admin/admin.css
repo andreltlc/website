@@ -133,6 +133,12 @@
   color: #c0392b;
 }
 
+.admin-hint {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #5c6f67;
+}
+
 .admin-field {
   display: flex;
   flex-direction: column;
