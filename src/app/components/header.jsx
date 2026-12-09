@@ -7,10 +7,11 @@ export default function Header() {
       <div className="logo">
         <Link href="/">
           <Image
-            src="/logo.svg"  // <-- O caminho correto, a partir da raiz do site
-            alt="Logo do seu site" // <-- Coloque uma boa descrição aqui
-            width={150}      // Ajuste a largura conforme o design
-            height={40}       // Ajuste a altura conforme o design
+            src="/logo-ac-mark.jpg"
+            alt="Logo AC Serviços de TI"
+            width={52}
+            height={52}
+            className="logo-image"
           />
         </Link>
       </div>

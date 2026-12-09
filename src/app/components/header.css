@@ -3,20 +3,27 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
+    background-color: var(--verde-profundo);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo-image {
+    border-radius: 8px;
 }
 .main-header ul {
     display: flex;
-    gap: 1rem;
+    gap: 1.75rem;
     list-style: none;
 }
-.main-header a{
+.main-header a {
     text-decoration: none;
-    color: var(--grafite-escuro);
-    
+    color: var(--menta-suave);
     font-weight: 600;
+    transition: color 0.2s ease-in-out;
 }
-.main-header a:hover{
-    color: var(--verde-oliva-sutil);
+.main-header a:hover {
+    color: var(--verde-vivo);
 }
 html {
     scroll-behavior: smooth;

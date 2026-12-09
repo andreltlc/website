@@ -1,13 +1,14 @@
 /* app/components/ServicesSection.css */
 .services-section {
-  padding: 4rem 2rem;
+  padding: 5rem 2rem;
   text-align: center;
-  background-color: var(--branco-casca-de-ovo); /* Voltando para a cor de fundo principal */
+  background-color: var(--verde-profundo);
 }
 
 .services-section h2 {
   font-size: 2.5rem;
   margin-bottom: 3rem;
+  color: var(--branco);
 }
 
 .services-grid {
@@ -18,22 +19,24 @@
 
 .service-card {
   padding: 2rem;
-  background-color: #ffffff;
+  background-color: var(--verde-superficie);
   border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .service-icon {
-  font-size: 3rem; /* Tamanho do ícone */
-  color: var(--verde-oliva-sutil); /* Nossa cor de identidade! */
+  font-size: 3rem;
+  color: var(--verde-vivo);
   margin-bottom: 1.5rem;
 }
 
 .service-card h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
+  color: var(--branco);
 }
 
 .service-card p {
   line-height: 1.6;
+  color: var(--menta-suave);
 }
