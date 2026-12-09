@@ -8,7 +8,12 @@ export default function ProjectsSection({ projects }) {
       <div className="projects-grid">
         {projects.map((project, index) => (
           <div className="project-card" key={index}>
-            <div className="project-image-placeholder"></div>
+            {project.imageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={project.imageUrl} alt={project.title} className="project-image" />
+            ) : (
+              <div className="project-image-placeholder"></div>
+            )}
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <div className="project-links">

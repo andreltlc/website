@@ -41,6 +41,7 @@ export const defaultContent = {
         'Plataforma interna para gerenciar computadores e máquinas da empresa, centralizando controle e acompanhamento dos equipamentos.',
       githubUrl: '',
       siteUrl: '',
+      imageUrl: '',
     },
     {
       title: 'Agenda para Advogados',
@@ -48,6 +49,7 @@ export const defaultContent = {
         'Sistema de agendamento voltado a escritórios de advocacia, organizando compromissos e prazos de forma simples.',
       githubUrl: '',
       siteUrl: '',
+      imageUrl: '',
     },
     {
       title: 'Plataforma de Videoaulas',
@@ -55,6 +57,7 @@ export const defaultContent = {
         'Plataforma de streaming de videoaulas, permitindo hospedar e assistir conteúdos em vídeo de forma organizada.',
       githubUrl: '',
       siteUrl: '',
+      imageUrl: '',
     },
   ],
   contact: {
