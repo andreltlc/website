@@ -40,3 +40,14 @@
   line-height: 1.6;
   color: var(--menta-suave);
 }
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .services-section h2 {
+    font-size: 1.9rem;
+    margin-bottom: 2rem;
+  }
+}
