@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { listPublishedPosts } from '@/lib/posts';
 import './novidades.css';
 
+export const dynamic = 'force-dynamic';
+
 export default async function NovidadesPage() {
   const posts = await listPublishedPosts();
 
