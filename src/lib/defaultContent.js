@@ -2,16 +2,19 @@
 // ou enquanto não existe nenhum conteúdo salvo no Firestore ainda.
 export const defaultContent = {
   hero: {
+    name: 'André Carvalho',
     title: 'Desenvolvedor de Software que Transforma Ideias em Soluções Digitais.',
     description:
-      'Recém-formado em Ciências da Computação, combino conhecimento técnico com uma abordagem criativa para construir aplicações web robustas e intuitivas.',
+      'Crio sites e sistemas de automação sob medida para pequenos negócios que querem vender mais e perder menos tempo com tarefas manuais.',
     ctaLabel: 'Veja o que eu faço',
     ctaHref: '#servicos',
+    secondaryCtaLabel: 'Pedir orçamento',
+    secondaryCtaHref: '#contato',
   },
   about: {
     photoUrl: '',
     paragraph1:
-      'Olá! Sou um desenvolvedor recém-formado em Ciências da Computação, fascinado por transformar problemas complexos em soluções digitais elegantes e eficientes. Minha jornada na tecnologia é movida pela curiosidade e pelo desejo de aprender constantemente.',
+      'Olá! Sou formado em Ciências da Computação e hoje foco em construir sites e automações sob medida para pequenos negócios — unindo técnica e praticidade pra quem precisa de resultado no dia a dia, sem complicação.',
     paragraph2:
       'Fora do código, sou apaixonado por velocidade: grande fã de carros e de Fórmula 1. Também curto música eletrônica (entre outros gêneros) para manter o foco durante o desenvolvimento. Essa mesma busca por performance e precisão é o que trago para o trabalho — gosto de otimizar processos e entregar soluções rápidas e eficientes.',
   },

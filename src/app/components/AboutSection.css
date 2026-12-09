@@ -21,6 +21,15 @@
   border: 3px solid var(--verde-vivo);
   border-radius: 50%;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-image-placeholder-icon {
+  font-size: 6rem;
+  color: var(--verde-vivo);
+  opacity: 0.5;
 }
 
 .about-image {
