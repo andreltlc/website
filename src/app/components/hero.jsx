@@ -9,8 +9,8 @@ export default function Hero() {
         <p>
           Recém-formado em Ciências da Computação, combino conhecimento técnico com uma abordagem criativa para construir aplicações web robustas e intuitivas.
         </p>
-        <a href="#projetos" className="hero-cta-button">
-          Veja meus Projetos
+        <a href="#servicos" className="hero-cta-button">
+          Veja o que eu faço
         </a>
       </div>
       <div className="hero-image">
