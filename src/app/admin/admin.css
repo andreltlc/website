@@ -354,3 +354,32 @@
   background-color: #e1ece6;
   color: #5c6f67;
 }
+
+@media (max-width: 640px) {
+  .admin-page {
+    padding: 1rem;
+  }
+
+  .admin-section {
+    padding: 1.1rem;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-item-header {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .admin-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-save {
+    width: 100%;
+  }
+}

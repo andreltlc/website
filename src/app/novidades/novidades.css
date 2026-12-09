@@ -59,3 +59,13 @@
   margin-bottom: 1.25rem;
   font-size: 1.05rem;
 }
+
+@media (max-width: 600px) {
+  .novidades-page {
+    padding: 2rem 1.25rem;
+  }
+
+  .novidades-container h1 {
+    font-size: 1.75rem;
+  }
+}

@@ -70,3 +70,14 @@
   font-style: italic;
   font-size: 0.9rem;
 }
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .projects-section h2 {
+    font-size: 1.9rem;
+    margin-bottom: 2rem;
+  }
+}

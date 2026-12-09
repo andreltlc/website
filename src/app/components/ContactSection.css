@@ -50,3 +50,22 @@
   color: var(--menta-suave);
   opacity: 0.8;
 }
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .contact-section h2 {
+    font-size: 1.9rem;
+  }
+
+  .contact-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-links {
+    flex-direction: column;
+  }
+}

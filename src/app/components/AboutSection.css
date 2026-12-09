@@ -48,3 +48,22 @@
   margin-bottom: 1rem;
   color: var(--menta-suave);
 }
+
+@media (max-width: 900px) {
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    gap: 2rem;
+  }
+
+  .about-image-placeholder,
+  .about-image {
+    width: 220px;
+    height: 220px;
+  }
+
+  .about-text-container h2 {
+    font-size: 2rem;
+  }
+}
