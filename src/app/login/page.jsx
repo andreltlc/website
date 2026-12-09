@@ -41,7 +41,8 @@ export default function LoginPage() {
       router.push('/admin');
       router.refresh();
     } catch (err) {
-      setError('E-mail ou senha inválidos.');
+      console.error('Falha no login:', err.code || err.message, err);
+      setError(`E-mail ou senha inválidos. (${err.code || err.message})`);
     } finally {
       setLoading(false);
     }
