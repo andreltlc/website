@@ -154,6 +154,35 @@
 .admin-subcard {
   border: 1px solid #e1ece6;
   border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-collapsible-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--menta-suave);
+  border: none;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--verde-profundo);
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-collapsible-header:hover {
+  background-color: #cfe8db;
+}
+
+.admin-collapsible-chevron {
+  font-size: 0.75rem;
+  color: #5c6f67;
+}
+
+.admin-collapsible-body {
   padding: 1rem;
   display: flex;
   flex-direction: column;

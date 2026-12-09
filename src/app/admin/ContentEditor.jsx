@@ -16,6 +16,18 @@ function Field({ label, value, onChange, textarea }) {
   );
 }
 
+function CollapsibleCard({ title, open, onToggle, children }) {
+  return (
+    <div className="admin-subcard">
+      <button type="button" className="admin-collapsible-header" onClick={onToggle}>
+        <span>{title}</span>
+        <span className="admin-collapsible-chevron">{open ? '▲' : '▼'}</span>
+      </button>
+      {open && <div className="admin-collapsible-body">{children}</div>}
+    </div>
+  );
+}
+
 const EMPTY_SERVICE = { icon: 'code', title: '', description: '' };
 const EMPTY_PROJECT = { title: '', description: '', githubUrl: '', siteUrl: '', imageUrl: '' };
 
@@ -23,6 +35,17 @@ export default function ContentEditor({ initialContent }) {
   const [content, setContent] = useState(initialContent);
   const [status, setStatus] = useState('');
   const [saving, setSaving] = useState(false);
+  const [openServices, setOpenServices] = useState(() => new Set());
+  const [openProjects, setOpenProjects] = useState(() => new Set());
+
+  function toggleOpen(setFn, index) {
+    setFn((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
+  }
 
   function updateHero(field, value) {
     setContent((prev) => ({ ...prev, hero: { ...prev.hero, [field]: value } }));
@@ -45,11 +68,23 @@ export default function ContentEditor({ initialContent }) {
   }
 
   function addService() {
-    setContent((prev) => ({ ...prev, services: [...prev.services, { ...EMPTY_SERVICE }] }));
+    setContent((prev) => {
+      const newIndex = prev.services.length;
+      setOpenServices((open) => new Set(open).add(newIndex));
+      return { ...prev, services: [...prev.services, { ...EMPTY_SERVICE }] };
+    });
   }
 
   function removeService(index) {
     setContent((prev) => ({ ...prev, services: prev.services.filter((_, i) => i !== index) }));
+    setOpenServices((open) => {
+      const next = new Set();
+      open.forEach((i) => {
+        if (i < index) next.add(i);
+        else if (i > index) next.add(i - 1);
+      });
+      return next;
+    });
   }
 
   function updateProject(index, field, value) {
@@ -61,11 +96,23 @@ export default function ContentEditor({ initialContent }) {
   }
 
   function addProject() {
-    setContent((prev) => ({ ...prev, projects: [...prev.projects, { ...EMPTY_PROJECT }] }));
+    setContent((prev) => {
+      const newIndex = prev.projects.length;
+      setOpenProjects((open) => new Set(open).add(newIndex));
+      return { ...prev, projects: [...prev.projects, { ...EMPTY_PROJECT }] };
+    });
   }
 
   function removeProject(index) {
     setContent((prev) => ({ ...prev, projects: prev.projects.filter((_, i) => i !== index) }));
+    setOpenProjects((open) => {
+      const next = new Set();
+      open.forEach((i) => {
+        if (i < index) next.add(i);
+        else if (i > index) next.add(i - 1);
+      });
+      return next;
+    });
   }
 
   async function handleSave() {
@@ -107,7 +154,12 @@ export default function ContentEditor({ initialContent }) {
           <button type="button" className="admin-add" onClick={addService}>+ Adicionar serviço</button>
         </div>
         {content.services.map((service, index) => (
-          <div className="admin-subcard" key={index}>
+          <CollapsibleCard
+            key={index}
+            title={service.title || `Serviço ${index + 1}`}
+            open={openServices.has(index)}
+            onToggle={() => toggleOpen(setOpenServices, index)}
+          >
             <Field label="Título" value={service.title} onChange={(v) => updateService(index, 'title', v)} />
             <Field label="Descrição" value={service.description} onChange={(v) => updateService(index, 'description', v)} textarea />
             <label className="admin-field">
@@ -119,7 +171,7 @@ export default function ContentEditor({ initialContent }) {
               </select>
             </label>
             <button type="button" className="admin-remove" onClick={() => removeService(index)}>Remover</button>
-          </div>
+          </CollapsibleCard>
         ))}
       </section>
 
@@ -137,7 +189,12 @@ export default function ContentEditor({ initialContent }) {
           Mostrar seção de Projetos no site
         </label>
         {content.projects.map((project, index) => (
-          <div className="admin-subcard" key={index}>
+          <CollapsibleCard
+            key={index}
+            title={project.title || `Projeto ${index + 1}`}
+            open={openProjects.has(index)}
+            onToggle={() => toggleOpen(setOpenProjects, index)}
+          >
             <Field label="Nome" value={project.title} onChange={(v) => updateProject(index, 'title', v)} />
             <Field label="Descrição" value={project.description} onChange={(v) => updateProject(index, 'description', v)} textarea />
             <Field label="Link GitHub" value={project.githubUrl} onChange={(v) => updateProject(index, 'githubUrl', v)} />
@@ -148,7 +205,7 @@ export default function ContentEditor({ initialContent }) {
               onChange={(url) => updateProject(index, 'imageUrl', url)}
             />
             <button type="button" className="admin-remove" onClick={() => removeProject(index)}>Remover</button>
-          </div>
+          </CollapsibleCard>
         ))}
       </section>
 
