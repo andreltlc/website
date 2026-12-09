@@ -1,5 +1,4 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Header from './components/header.jsx';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,7 +22,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="pt-br">
       <body>
-        <Header />
         <main>{children}</main>
       </body>
     </html>
