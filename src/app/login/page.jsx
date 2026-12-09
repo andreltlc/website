@@ -35,14 +35,15 @@ export default function LoginPage() {
       });
 
       if (!response.ok) {
-        throw new Error('Não foi possível validar a sessão.');
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || 'Não foi possível validar a sessão.');
       }
 
       router.push('/admin');
       router.refresh();
     } catch (err) {
       console.error('Falha no login:', err.code || err.message, err);
-      setError(`E-mail ou senha inválidos. (${err.code || err.message})`);
+      setError(err.code || err.message || 'Falha ao entrar.');
     } finally {
       setLoading(false);
     }
