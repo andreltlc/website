@@ -1,0 +1,61 @@
+.novidades-page {
+  min-height: 100vh;
+  background-color: var(--verde-profundo);
+  color: var(--branco);
+  padding: 3rem 1.5rem;
+}
+
+.novidades-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.novidades-back {
+  display: inline-block;
+  color: var(--verde-vivo);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.novidades-back:hover {
+  text-decoration: underline;
+}
+
+.novidades-container h1 {
+  font-size: 2.25rem;
+  margin-bottom: 2rem;
+  color: var(--verde-vivo);
+}
+
+.novidades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.novidades-item {
+  display: block;
+  padding: 1.5rem;
+  background-color: var(--verde-superficie);
+  border-radius: 8px;
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.novidades-item h2 {
+  color: var(--verde-vivo);
+  margin-bottom: 0.5rem;
+}
+
+.novidades-item p {
+  color: var(--menta-suave);
+  line-height: 1.5;
+}
+
+.novidade-body p {
+  color: var(--menta-suave);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}

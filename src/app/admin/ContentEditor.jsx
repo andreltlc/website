@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import ImageUploader from './ImageUploader';
 
 function Field({ label, value, onChange, textarea }) {
   return (
@@ -16,8 +16,10 @@ function Field({ label, value, onChange, textarea }) {
   );
 }
 
-export default function ContentEditor({ initialContent, userEmail }) {
-  const router = useRouter();
+const EMPTY_SERVICE = { icon: 'code', title: '', description: '' };
+const EMPTY_PROJECT = { title: '', description: '', githubUrl: '', siteUrl: '', imageUrl: '' };
+
+export default function ContentEditor({ initialContent }) {
   const [content, setContent] = useState(initialContent);
   const [status, setStatus] = useState('');
   const [saving, setSaving] = useState(false);
@@ -42,12 +44,28 @@ export default function ContentEditor({ initialContent, userEmail }) {
     });
   }
 
+  function addService() {
+    setContent((prev) => ({ ...prev, services: [...prev.services, { ...EMPTY_SERVICE }] }));
+  }
+
+  function removeService(index) {
+    setContent((prev) => ({ ...prev, services: prev.services.filter((_, i) => i !== index) }));
+  }
+
   function updateProject(index, field, value) {
     setContent((prev) => {
       const projects = [...prev.projects];
       projects[index] = { ...projects[index], [field]: value };
       return { ...prev, projects };
     });
+  }
+
+  function addProject() {
+    setContent((prev) => ({ ...prev, projects: [...prev.projects, { ...EMPTY_PROJECT }] }));
+  }
+
+  function removeProject(index) {
+    setContent((prev) => ({ ...prev, projects: prev.projects.filter((_, i) => i !== index) }));
   }
 
   async function handleSave() {
@@ -68,22 +86,8 @@ export default function ContentEditor({ initialContent, userEmail }) {
     }
   }
 
-  async function handleLogout() {
-    await fetch('/api/session/logout', { method: 'POST' });
-    router.push('/login');
-    router.refresh();
-  }
-
   return (
-    <div className="admin-content">
-      <header className="admin-header">
-        <div>
-          <h1>Painel de conteúdo</h1>
-          <p>{userEmail}</p>
-        </div>
-        <button className="admin-logout" onClick={handleLogout}>Sair</button>
-      </header>
-
+    <div className="admin-content-editor">
       <section className="admin-section">
         <h2>Hero</h2>
         <Field label="Título" value={content.hero.title} onChange={(v) => updateHero('title', v)} textarea />
@@ -98,17 +102,32 @@ export default function ContentEditor({ initialContent, userEmail }) {
       </section>
 
       <section className="admin-section">
-        <h2>Serviços</h2>
+        <div className="admin-section-header">
+          <h2>Serviços</h2>
+          <button type="button" className="admin-add" onClick={addService}>+ Adicionar serviço</button>
+        </div>
         {content.services.map((service, index) => (
           <div className="admin-subcard" key={index}>
             <Field label="Título" value={service.title} onChange={(v) => updateService(index, 'title', v)} />
             <Field label="Descrição" value={service.description} onChange={(v) => updateService(index, 'description', v)} textarea />
+            <label className="admin-field">
+              <span>Ícone</span>
+              <select value={service.icon} onChange={(event) => updateService(index, 'icon', event.target.value)}>
+                <option value="code">Código</option>
+                <option value="server">Servidor</option>
+                <option value="support">Suporte</option>
+              </select>
+            </label>
+            <button type="button" className="admin-remove" onClick={() => removeService(index)}>Remover</button>
           </div>
         ))}
       </section>
 
       <section className="admin-section">
-        <h2>Projetos</h2>
+        <div className="admin-section-header">
+          <h2>Projetos</h2>
+          <button type="button" className="admin-add" onClick={addProject}>+ Adicionar projeto</button>
+        </div>
         <label className="admin-checkbox">
           <input
             type="checkbox"
@@ -123,6 +142,12 @@ export default function ContentEditor({ initialContent, userEmail }) {
             <Field label="Descrição" value={project.description} onChange={(v) => updateProject(index, 'description', v)} textarea />
             <Field label="Link GitHub" value={project.githubUrl} onChange={(v) => updateProject(index, 'githubUrl', v)} />
             <Field label="Link do site" value={project.siteUrl} onChange={(v) => updateProject(index, 'siteUrl', v)} />
+            <ImageUploader
+              label="Imagem do projeto"
+              value={project.imageUrl || ''}
+              onChange={(url) => updateProject(index, 'imageUrl', url)}
+            />
+            <button type="button" className="admin-remove" onClick={() => removeProject(index)}>Remover</button>
           </div>
         ))}
       </section>
