@@ -1,0 +1,67 @@
+// Conteúdo padrão (fallback) usado enquanto o Firebase não está configurado
+// ou enquanto não existe nenhum conteúdo salvo no Firestore ainda.
+export const defaultContent = {
+  hero: {
+    title: 'Desenvolvedor de Software que Transforma Ideias em Soluções Digitais.',
+    description:
+      'Recém-formado em Ciências da Computação, combino conhecimento técnico com uma abordagem criativa para construir aplicações web robustas e intuitivas.',
+    ctaLabel: 'Veja o que eu faço',
+    ctaHref: '#servicos',
+  },
+  about: {
+    paragraph1:
+      'Olá! Sou um desenvolvedor recém-formado em Ciências da Computação, fascinado por transformar problemas complexos em soluções digitais elegantes e eficientes. Minha jornada na tecnologia é movida pela curiosidade e pelo desejo de aprender constantemente.',
+    paragraph2:
+      'Fora do código, sou apaixonado por velocidade: grande fã de carros e de Fórmula 1. Também curto música eletrônica (entre outros gêneros) para manter o foco durante o desenvolvimento. Essa mesma busca por performance e precisão é o que trago para o trabalho — gosto de otimizar processos e entregar soluções rápidas e eficientes.',
+  },
+  services: [
+    {
+      icon: 'code',
+      title: 'Soluções Web Completas (Front-End)',
+      description:
+        'Da prototipagem no Figma ao desenvolvimento de sites responsivos e aplicações web interativas (SPAs), crio a experiência completa e de alta performance para o seu usuário',
+    },
+    {
+      icon: 'server',
+      title: 'Sistemas e APIs (Back-End)',
+      description:
+        'Desenvolvo o back-end e as APIs que alimentam suas aplicações, garantindo segurança, escalabilidade e performance.',
+    },
+    {
+      icon: 'support',
+      title: 'Consultoria e Manutenção',
+      description:
+        'Ofereço consultoria técnica para diagnosticar e evoluir sistemas existentes, além de planos de manutenção para garantir que sua aplicação continue segura e atualizada.',
+    },
+  ],
+  projects: [
+    {
+      title: 'Gerenciamento de Máquinas',
+      description:
+        'Plataforma interna para gerenciar computadores e máquinas da empresa, centralizando controle e acompanhamento dos equipamentos.',
+      githubUrl: '',
+      siteUrl: '',
+    },
+    {
+      title: 'Agenda para Advogados',
+      description:
+        'Sistema de agendamento voltado a escritórios de advocacia, organizando compromissos e prazos de forma simples.',
+      githubUrl: '',
+      siteUrl: '',
+    },
+    {
+      title: 'Plataforma de Videoaulas',
+      description:
+        'Plataforma de streaming de videoaulas, permitindo hospedar e assistir conteúdos em vídeo de forma organizada.',
+      githubUrl: '',
+      siteUrl: '',
+    },
+  ],
+  contact: {
+    email: '',
+    linkedin: '',
+    github: '',
+    whatsapp: '',
+  },
+  projectsVisible: false,
+};

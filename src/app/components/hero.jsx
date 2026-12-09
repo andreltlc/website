@@ -1,16 +1,14 @@
 // app/components/Hero.jsx
 import './hero.css';
 
-export default function Hero() {
+export default function Hero({ hero }) {
   return (
     <section id="inicio" className="hero-section">
       <div className="hero-text">
-        <h1>Desenvolvedor de Software que Transforma Ideias em Soluções Digitais.</h1>
-        <p>
-          Recém-formado em Ciências da Computação, combino conhecimento técnico com uma abordagem criativa para construir aplicações web robustas e intuitivas.
-        </p>
-        <a href="#projetos" className="hero-cta-button">
-          Veja meus Projetos
+        <h1>{hero.title}</h1>
+        <p>{hero.description}</p>
+        <a href={hero.ctaHref || '#servicos'} className="hero-cta-button">
+          {hero.ctaLabel}
         </a>
       </div>
       <div className="hero-image">
