@@ -5,7 +5,11 @@ import { SESSION_COOKIE_NAME, SESSION_EXPIRES_IN_MS } from '@/lib/session';
 export async function POST(request) {
   const adminAuth = getAdminAuth();
   if (!adminAuth) {
-    return NextResponse.json({ error: 'Firebase não está configurado neste ambiente.' }, { status: 500 });
+    console.error('getAdminAuth() retornou null: variáveis FIREBASE_ADMIN_* ausentes.');
+    return NextResponse.json(
+      { error: 'Variáveis FIREBASE_ADMIN_* ausentes no servidor.' },
+      { status: 500 }
+    );
   }
 
   const { idToken } = await request.json();
@@ -30,6 +34,9 @@ export async function POST(request) {
     return response;
   } catch (error) {
     console.error('Falha ao criar sessão:', error);
-    return NextResponse.json({ error: 'Credenciais inválidas.' }, { status: 401 });
+    return NextResponse.json(
+      { error: error.message || 'Credenciais inválidas.', code: error.code },
+      { status: 401 }
+    );
   }
 }
