@@ -5,9 +5,8 @@ import { SESSION_COOKIE_NAME, SESSION_EXPIRES_IN_MS } from '@/lib/session';
 export async function POST(request) {
   const adminAuth = getAdminAuth();
   if (!adminAuth) {
-    console.error('getAdminAuth() retornou null: variáveis FIREBASE_ADMIN_* ausentes.');
     return NextResponse.json(
-      { error: 'Variáveis FIREBASE_ADMIN_* ausentes no servidor.' },
+      { error: 'Firebase Admin SDK não inicializado. Verifique as variáveis FIREBASE_ADMIN_* (veja os logs do servidor para o motivo exato).' },
       { status: 500 }
     );
   }

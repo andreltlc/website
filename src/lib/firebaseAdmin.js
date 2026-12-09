@@ -10,20 +10,40 @@ function getAdminApp() {
   const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, '\n');
 
   if (!projectId || !clientEmail || !privateKey) {
+    console.error('firebaseAdmin: variável(is) FIREBASE_ADMIN_* ausente(s).', {
+      hasProjectId: Boolean(projectId),
+      hasClientEmail: Boolean(clientEmail),
+      hasPrivateKey: Boolean(privateKey),
+    });
     return null;
   }
 
-  return initializeApp({
-    credential: cert({ projectId, clientEmail, privateKey }),
-  });
+  try {
+    return initializeApp({
+      credential: cert({ projectId, clientEmail, privateKey }),
+    });
+  } catch (error) {
+    console.error('firebaseAdmin: falha ao inicializar o app (chave privada inválida?):', error.message);
+    return null;
+  }
 }
 
 export function getAdminAuth() {
-  const app = getAdminApp();
-  return app ? getAuth(app) : null;
+  try {
+    const app = getAdminApp();
+    return app ? getAuth(app) : null;
+  } catch (error) {
+    console.error('firebaseAdmin: falha ao obter Auth:', error.message);
+    return null;
+  }
 }
 
 export function getAdminDb() {
-  const app = getAdminApp();
-  return app ? getFirestore(app) : null;
+  try {
+    const app = getAdminApp();
+    return app ? getFirestore(app) : null;
+  } catch (error) {
+    console.error('firebaseAdmin: falha ao obter Firestore:', error.message);
+    return null;
+  }
 }
