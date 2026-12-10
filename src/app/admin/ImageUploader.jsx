@@ -1,12 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { storage, isFirebaseStorageConfigured } from '@/lib/firebaseClient';
+import { auth, storage, isFirebaseStorageConfigured } from '@/lib/firebaseClient';
 
 export default function ImageUploader({ value, onChange, label, hint }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [authUser, setAuthUser] = useState(null);
+
+  useEffect(() => {
+    if (!auth) return;
+    return onAuthStateChanged(auth, setAuthUser);
+  }, []);
 
   async function handleFileChange(event) {
     const file = event.target.files?.[0];
@@ -14,6 +21,14 @@ export default function ImageUploader({ value, onChange, label, hint }) {
 
     setUploading(true);
     setError('');
+
+    if (!authUser) {
+      setError('Sessão de upload ainda não carregou ou expirou. Atualize a página (puxe pra recarregar) e tente de novo.');
+      setUploading(false);
+      event.target.value = '';
+      return;
+    }
+
     try {
       const path = `uploads/${Date.now()}-${file.name}`;
       const storageRef = ref(storage, path);
