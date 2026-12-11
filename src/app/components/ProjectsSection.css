@@ -1,7 +1,7 @@
 .projects-section {
   padding: 5rem 2rem;
   text-align: center;
-  background-color: var(--menta-suave);
+  background-color: var(--verde-projetos);
 }
 
 .projects-section h2 {
@@ -38,6 +38,7 @@
   scroll-snap-type: x mandatory;
   padding: 0.25rem 0.5rem 1rem;
   scrollbar-width: thin;
+  scrollbar-color: var(--verde-profundo) transparent;
 }
 
 .projects-carousel .project-card {
@@ -51,7 +52,7 @@
   height: 2.5rem;
   border-radius: 50%;
   border: none;
-  background-color: var(--verde-vivo);
+  background-color: var(--verde-profundo);
   color: var(--branco);
   font-size: 1.5rem;
   line-height: 1;
@@ -62,20 +63,20 @@
 }
 
 .projects-carousel-arrow:hover {
-  background-color: var(--verde-profundo);
+  background-color: var(--preto-esverdeado);
 }
 
 .project-card {
   background-color: var(--branco);
-  border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(5, 47, 29, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(5, 47, 29, 0.25);
   overflow: hidden;
   transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .project-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 24px rgba(5, 47, 29, 0.2);
+  box-shadow: 0 10px 24px rgba(5, 47, 29, 0.35);
 }
 
 .project-image-placeholder {
@@ -86,8 +87,9 @@
 .project-image {
   width: 100%;
   height: 200px;
-  object-fit: contain;
-  background-color: var(--menta-suave);
+  /* Preenche toda a área da foto; corta as sobras em vez de deixar faixas vazias. */
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -108,7 +110,7 @@
 }
 
 .project-links a {
-  color: var(--verde-vivo);
+  color: var(--verde-profundo);
   text-decoration: none;
   font-weight: 600;
   margin-right: 1rem;
@@ -137,6 +139,7 @@
   /* No mobile, sempre vira carrossel de 1 card por vez, mesmo com poucos projetos. */
   .projects-grid {
     flex-direction: row;
+    scrollbar-color: var(--verde-profundo) transparent;
     align-items: stretch;
     overflow-x: auto;
     scroll-snap-type: x mandatory;

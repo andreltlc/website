@@ -13,6 +13,7 @@ html, body {
   --verde-vivo: #01BD57;       /* destaques e botões */
   --verde-superficie: #0A4227; /* cards no fundo escuro */
   --menta-suave: #D9F5E5;      /* fundos claros */
+  --verde-projetos: #00BD60;   /* fundo da seção Meus Projetos */
   --branco: #FFFFFF;           /* texto no escuro */
   --preto-esverdeado: #101613; /* texto no claro */
 }
