@@ -45,6 +45,7 @@ export const defaultContent = {
         'Plataforma interna para gerenciar computadores e máquinas da empresa, centralizando controle e acompanhamento dos equipamentos.',
       githubUrl: '',
       siteUrl: '',
+      linkNote: '',
       imageUrl: '',
     },
     {

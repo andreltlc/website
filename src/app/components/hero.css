@@ -4,7 +4,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 4rem;
-  padding: 3rem 3rem 6rem;
+  /* Em telas largas, centraliza o conteúdo em ~1200px. */
+  padding: 3rem max(3rem, calc((100% - 1200px) / 2)) 6rem;
   min-height: 80vh;
   background-color: var(--verde-profundo);
 }

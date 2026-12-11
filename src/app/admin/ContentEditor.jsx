@@ -29,7 +29,7 @@ function CollapsibleCard({ title, open, onToggle, children }) {
 }
 
 const EMPTY_SERVICE = { icon: 'code', title: '', description: '' };
-const EMPTY_PROJECT = { title: '', description: '', githubUrl: '', siteUrl: '', imageUrl: '' };
+const EMPTY_PROJECT = { title: '', description: '', githubUrl: '', siteUrl: '', linkNote: '', imageUrl: '' };
 
 export default function ContentEditor({ initialContent }) {
   const [content, setContent] = useState(initialContent);
@@ -209,6 +209,11 @@ export default function ContentEditor({ initialContent }) {
             <Field label="Descrição" value={project.description} onChange={(v) => updateProject(index, 'description', v)} textarea />
             <Field label="Link GitHub" value={project.githubUrl} onChange={(v) => updateProject(index, 'githubUrl', v)} />
             <Field label="Link do site" value={project.siteUrl} onChange={(v) => updateProject(index, 'siteUrl', v)} />
+            <Field
+              label="Aviso quando não há link (opcional)"
+              value={project.linkNote || ''}
+              onChange={(v) => updateProject(index, 'linkNote', v)}
+            />
             <ImageUploader
               label="Imagem do projeto"
               hint="Imagem na horizontal, recomendado 1200x630px (mínimo 800x400px) — ela é recortada para preencher um card de 200px de altura."
