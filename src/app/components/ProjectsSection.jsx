@@ -42,10 +42,10 @@ export default function ProjectsSection({ projects }) {
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="project-links">
-                {project.githubUrl && <a href={project.githubUrl}>Ver no GitHub</a>}
-                {project.siteUrl && <a href={project.siteUrl}>Ver Site</a>}
-                {!project.githubUrl && !project.siteUrl && (
-                  <span className="project-link-pending">Link em breve</span>
+                {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Ver no GitHub</a>}
+                {project.siteUrl && <a href={project.siteUrl} target="_blank" rel="noopener noreferrer">Ver Site</a>}
+                {!project.githubUrl && !project.siteUrl && project.linkNote && (
+                  <span className="project-link-pending">{project.linkNote}</span>
                 )}
               </div>
             </div>

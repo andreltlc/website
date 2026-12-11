@@ -3,7 +3,9 @@ import './ContactSection.css';
 import { FaWhatsapp, FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 
 function toWhatsappHref(raw) {
-  const digits = raw.replace(/\D/g, '');
+  let digits = raw.replace(/\D/g, '').replace(/^0+/, '');
+  // Número brasileiro salvo só com DDD + número (10 ou 11 dígitos): o wa.me exige o código do país.
+  if (digits.length === 10 || digits.length === 11) digits = `55${digits}`;
   return `https://wa.me/${digits}`;
 }
 
