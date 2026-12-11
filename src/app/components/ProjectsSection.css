@@ -12,15 +12,17 @@
 
 .projects-grid {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   gap: 2rem;
   text-align: left;
 }
 
 .projects-grid .project-card {
-  width: 100%;
-  max-width: 480px;
+  flex: 0 1 320px;
+  max-width: 360px;
 }
 
 .projects-carousel-wrapper {
@@ -139,6 +141,8 @@
   /* No mobile, sempre vira carrossel de 1 card por vez, mesmo com poucos projetos. */
   .projects-grid {
     flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     scrollbar-color: var(--verde-profundo) transparent;
     align-items: stretch;
     overflow-x: auto;
