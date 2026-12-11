@@ -1,5 +1,6 @@
+/* Em telas largas, limita o conteúdo a ~1200px mantendo o fundo de ponta a ponta. */
 .projects-section {
-  padding: 5rem 2rem;
+  padding: 5rem max(2rem, calc((100% - 1200px) / 2));
   text-align: center;
   background-color: var(--verde-projetos);
 }
@@ -69,6 +70,8 @@
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--branco);
   border-radius: 20px;
   box-shadow: 0 4px 14px rgba(5, 47, 29, 0.25);
@@ -108,6 +111,8 @@
 }
 
 .project-links {
+  /* Empurra os links para o rodapé do card, alinhando-os entre cards de alturas de texto diferentes. */
+  margin-top: auto;
   padding: 0 1.5rem 1.5rem 1.5rem;
 }
 

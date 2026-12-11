@@ -1,9 +1,10 @@
 /* app/components/AboutSection.css */
+/* Em telas largas, limita o conteúdo a ~1200px mantendo o fundo de ponta a ponta. */
 .about-section {
   display: flex;
   align-items: center;
   gap: 3rem;
-  padding: 6rem 2rem;
+  padding: 6rem max(2rem, calc((100% - 1200px) / 2));
   background-color: var(--verde-superficie);
 }
 

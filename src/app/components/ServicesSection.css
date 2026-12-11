@@ -1,6 +1,7 @@
 /* app/components/ServicesSection.css */
+/* Em telas largas, limita o conteúdo a ~1200px mantendo o fundo de ponta a ponta. */
 .services-section {
-  padding: 5rem 2rem;
+  padding: 5rem max(2rem, calc((100% - 1200px) / 2));
   text-align: center;
   background-color: var(--verde-profundo);
 }
